@@ -1,0 +1,3 @@
+/home/lailacafterdark/coding/OpenGL/CSU44052-Project/build/CMakeFiles/main_window.dir
+/home/lailacafterdark/coding/OpenGL/CSU44052-Project/build/CMakeFiles/edit_cache.dir
+/home/lailacafterdark/coding/OpenGL/CSU44052-Project/build/CMakeFiles/rebuild_cache.dir
