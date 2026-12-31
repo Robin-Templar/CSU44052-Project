@@ -1,14 +1,5 @@
-// GLFW is a modern library that provides simple APIs for creating a window 
-// for OpenGL use and for receiving keyboard and mouse events. 
-// Alternatives: GLUT, FreeGLUT. 
-
 #include <GLFW/glfw3.h>
 
-// GLM is a header-only C++ mathematics library for OpenGL
-// This library provides data types such as vec3 and mat4 that are useful
-// for our transformations. 
-// Alternatives: Eigen. 
-// Or you can just reimplement your own vec3, mat4, dot product, cross product, etc.
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
