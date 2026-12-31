@@ -2,6 +2,8 @@
 
 Tree_Face::Tree_Face(){
 
+    faceShader = new Shader("tree_face/tree_face.vert", "tree_face/tree_face.frag");
+
     float vertices[]{
 
         -0.05f,  0.5f,
@@ -29,8 +31,11 @@ Tree_Face::Tree_Face(){
 
 }
 
-void Tree_Face::Draw()
-{
+void Tree_Face::Draw(const glm::mat4& model){
+    faceShader->use();
+
+    faceShader->setMat4("model", &model[0][0]);
+
     glBindVertexArray(VAO);
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
@@ -42,4 +47,5 @@ Tree_Face::~Tree_Face()
 {
     glDeleteVertexArrays(1, &VAO);
     glDeleteBuffers(1, &VBO);
+    delete faceShader;
 }
