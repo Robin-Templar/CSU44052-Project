@@ -1,76 +1,116 @@
+
+#include <glad/gl.h>
 #include <GLFW/glfw3.h>
+
+#include "tree/tree.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
-#include <vector>
 #include <iostream>
+#include <cmath>
 
-GLFWwindow *window;
+const unsigned int WIDTH = 800;
+const unsigned int HEIGHT = 600;
 
-void key_callback(GLFWwindow *window, int key, int scancode, int action, int mode);
-
-int main(void)
+int main()
 {
-	// Initialise GLFW
-	if (!glfwInit())
-	{
-		std::cerr << "Failed to initialize GLFW." << std::endl;
-		return -1;
-	}
+    glfwInit();
 
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); // For MacOS
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-	// Open a window and create its OpenGL context
-	window = glfwCreateWindow(1024, 768, "Main Window", NULL, NULL);
-	if (window == NULL)
-	{
-		std::cerr << "Failed to open a GLFW window." << std::endl;
-		glfwTerminate();
-		return -1;
-	}
-	glfwMakeContextCurrent(window);
+    GLFWwindow* window = glfwCreateWindow(
+        WIDTH, HEIGHT, "Main Window", NULL, NULL
+    );
 
-	// Ensure we can capture the escape key being pressed below
-	glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
-	glfwSetKeyCallback(window, key_callback);
+    if (!window)
+    {
+        std::cout << "Failed to create window\n";
+        glfwTerminate();
+        return -1;
+    }
 
-	// Dark blue background
-	glClearColor(0.2f, 0.2f, 0.25f, 0.0f);
+    glfwMakeContextCurrent(window);
 
-	do
-	{
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress))
+    {
+        std::cout << "Failed to initialise GLAD\n";
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return -1;
+    }
 
-		// Swap buffers
-		glfwSwapBuffers(window);
-		glfwPollEvents();
+    glViewport(0, 0, WIDTH, HEIGHT);
 
-	} // Check if the ESC key was pressed or the window was closed
-	while (!glfwWindowShouldClose(window));
+    glEnable(GL_DEPTH_TEST);
 
-	// Close OpenGL window and terminate GLFW
-	glfwTerminate();
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-	return 0;
-}
+    // Camera settings
+    float cameraAngle = 45.0f;
+    const float cameraRadius = 3.0f;
+    const float cameraSpeed = glm::radians(960.0f); // degrees per second
 
-// Is called whenever a key is pressed/released via GLFW
-void key_callback(GLFWwindow *window, int key, int scancode, int action, int mode)
-{
-	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS)
-	{
-		std::cout << "Space key is pressed." << std::endl;
-	}
+    float lastFrame = 0.0f;
 
-	if (key == GLFW_KEY_A && action == GLFW_PRESS)
-	{
-		std::cout << "A key is pressed." << std::endl;
-	}
+    // Projection matrix
+    glm::mat4 projection = glm::perspective(
+        glm::radians(45.0f),
+        (float)WIDTH / (float)HEIGHT,
+        0.1f,
+        100.0f
+    );
 
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
-		glfwSetWindowShouldClose(window, GL_TRUE);
+    {
+        Tree tree;
+
+        while (!glfwWindowShouldClose(window))
+        {
+            // Calculate time between frames
+            float currentFrame = glfwGetTime();
+            float deltaTime = currentFrame - lastFrame;
+            lastFrame = currentFrame;
+
+            // Camera controls
+            if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+            {
+                cameraAngle -= cameraSpeed * deltaTime;
+                std::cout << "Camera angle: " << cameraAngle << std::endl;
+            }
+
+            if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+            {
+                cameraAngle += cameraSpeed * deltaTime;
+            }
+
+            // Calculate camera position
+            glm::vec3 cameraPosition(
+                sin(cameraAngle) * cameraRadius,
+                0.0f,
+                cos(cameraAngle) * cameraRadius
+            );
+
+            // Camera looks towards the origin
+            glm::mat4 view = glm::lookAt(
+                cameraPosition,
+                glm::vec3(0.0f, 0.0f, 0.0f),
+                glm::vec3(0.0f, 1.0f, 0.0f)
+            );
+
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+            // Draw scene using camera matrices
+            tree.Draw(view, projection);
+
+            glfwSwapBuffers(window);
+            glfwPollEvents();
+        }
+    }
+
+    glfwDestroyWindow(window);
+    glfwTerminate();
+
+    return 0;
 }

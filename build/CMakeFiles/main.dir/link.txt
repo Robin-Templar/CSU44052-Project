@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/main.dir/main_window.cpp.o CMakeFiles/main.dir/tree/tree.cpp.o CMakeFiles/main.dir/tree_face/tree_face.cpp.o CMakeFiles/main.dir/shaders/shader.cpp.o -o main  libglad.a /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 /usr/lib/x86_64-linux-gnu/libGL.so -ldl 

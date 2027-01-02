@@ -9,7 +9,8 @@ class Tree_Face{
     public:
         Tree_Face();
         ~Tree_Face();
-        void Draw(const glm::mat4& model);
+        void Draw();
+        void Draw(const Shader& shader, const glm::mat4& model);
 
     private:
         GLuint VAO;

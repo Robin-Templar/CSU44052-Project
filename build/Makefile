@@ -117,24 +117,61 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named main_window
+# Target rules for targets named glad
 
 # Build rule for target.
-main_window: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 main_window
-.PHONY : main_window
+glad: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 glad
+.PHONY : glad
 
 # fast build rule for target.
-main_window/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main_window.dir/build.make CMakeFiles/main_window.dir/build
-.PHONY : main_window/fast
+glad/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/glad.dir/build.make CMakeFiles/glad.dir/build
+.PHONY : glad/fast
+
+#=============================================================================
+# Target rules for targets named main
+
+# Build rule for target.
+main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 main
+.PHONY : main
+
+# fast build rule for target.
+main/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/build
+.PHONY : main/fast
+
+include/glad/src/gl.o: include/glad/src/gl.c.o
+.PHONY : include/glad/src/gl.o
+
+# target to build an object file
+include/glad/src/gl.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/glad.dir/build.make CMakeFiles/glad.dir/include/glad/src/gl.c.o
+.PHONY : include/glad/src/gl.c.o
+
+include/glad/src/gl.i: include/glad/src/gl.c.i
+.PHONY : include/glad/src/gl.i
+
+# target to preprocess a source file
+include/glad/src/gl.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/glad.dir/build.make CMakeFiles/glad.dir/include/glad/src/gl.c.i
+.PHONY : include/glad/src/gl.c.i
+
+include/glad/src/gl.s: include/glad/src/gl.c.s
+.PHONY : include/glad/src/gl.s
+
+# target to generate assembly for a file
+include/glad/src/gl.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/glad.dir/build.make CMakeFiles/glad.dir/include/glad/src/gl.c.s
+.PHONY : include/glad/src/gl.c.s
 
 main_window.o: main_window.cpp.o
 .PHONY : main_window.o
 
 # target to build an object file
 main_window.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main_window.dir/build.make CMakeFiles/main_window.dir/main_window.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/main_window.cpp.o
 .PHONY : main_window.cpp.o
 
 main_window.i: main_window.cpp.i
@@ -142,7 +179,7 @@ main_window.i: main_window.cpp.i
 
 # target to preprocess a source file
 main_window.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main_window.dir/build.make CMakeFiles/main_window.dir/main_window.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/main_window.cpp.i
 .PHONY : main_window.cpp.i
 
 main_window.s: main_window.cpp.s
@@ -150,8 +187,80 @@ main_window.s: main_window.cpp.s
 
 # target to generate assembly for a file
 main_window.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main_window.dir/build.make CMakeFiles/main_window.dir/main_window.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/main_window.cpp.s
 .PHONY : main_window.cpp.s
+
+shaders/shader.o: shaders/shader.cpp.o
+.PHONY : shaders/shader.o
+
+# target to build an object file
+shaders/shader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/shaders/shader.cpp.o
+.PHONY : shaders/shader.cpp.o
+
+shaders/shader.i: shaders/shader.cpp.i
+.PHONY : shaders/shader.i
+
+# target to preprocess a source file
+shaders/shader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/shaders/shader.cpp.i
+.PHONY : shaders/shader.cpp.i
+
+shaders/shader.s: shaders/shader.cpp.s
+.PHONY : shaders/shader.s
+
+# target to generate assembly for a file
+shaders/shader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/shaders/shader.cpp.s
+.PHONY : shaders/shader.cpp.s
+
+tree/tree.o: tree/tree.cpp.o
+.PHONY : tree/tree.o
+
+# target to build an object file
+tree/tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree/tree.cpp.o
+.PHONY : tree/tree.cpp.o
+
+tree/tree.i: tree/tree.cpp.i
+.PHONY : tree/tree.i
+
+# target to preprocess a source file
+tree/tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree/tree.cpp.i
+.PHONY : tree/tree.cpp.i
+
+tree/tree.s: tree/tree.cpp.s
+.PHONY : tree/tree.s
+
+# target to generate assembly for a file
+tree/tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree/tree.cpp.s
+.PHONY : tree/tree.cpp.s
+
+tree_face/tree_face.o: tree_face/tree_face.cpp.o
+.PHONY : tree_face/tree_face.o
+
+# target to build an object file
+tree_face/tree_face.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree_face/tree_face.cpp.o
+.PHONY : tree_face/tree_face.cpp.o
+
+tree_face/tree_face.i: tree_face/tree_face.cpp.i
+.PHONY : tree_face/tree_face.i
+
+# target to preprocess a source file
+tree_face/tree_face.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree_face/tree_face.cpp.i
+.PHONY : tree_face/tree_face.cpp.i
+
+tree_face/tree_face.s: tree_face/tree_face.cpp.s
+.PHONY : tree_face/tree_face.s
+
+# target to generate assembly for a file
+tree_face/tree_face.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/tree_face/tree_face.cpp.s
+.PHONY : tree_face/tree_face.cpp.s
 
 # Help Target
 help:
@@ -161,10 +270,23 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... main_window"
+	@echo "... glad"
+	@echo "... main"
+	@echo "... include/glad/src/gl.o"
+	@echo "... include/glad/src/gl.i"
+	@echo "... include/glad/src/gl.s"
 	@echo "... main_window.o"
 	@echo "... main_window.i"
 	@echo "... main_window.s"
+	@echo "... shaders/shader.o"
+	@echo "... shaders/shader.i"
+	@echo "... shaders/shader.s"
+	@echo "... tree/tree.o"
+	@echo "... tree/tree.i"
+	@echo "... tree/tree.s"
+	@echo "... tree_face/tree_face.o"
+	@echo "... tree_face/tree_face.i"
+	@echo "... tree_face/tree_face.s"
 .PHONY : help
 
 
